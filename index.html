@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recibida de Andy y Agus</title>
+<meta name="claude:search" content="Invitación web a la fiesta de recibida de Andy y Agus, las Alcolimpiadas, el sábado 26 de diciembre de 20 a 3 en Banco Provincia Moreno, Francisco Álvarez. Tiene un ticket con los datos, cuenta regresiva, papel picado al tocar, botones para ver el mapa, agendar y confirmar con nombre, apellido y mail, y muchos monitos y perritos con gorrito sobre fondo azul eléctrico con tipografía gigante. Landing de fiesta, invitación digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: una columna tipo póster (máx. 640px) que se escala con el ancho; bloques de color a sangre */
+  --azul:#1b3be0; --azul-noche:#0b1a7a; --crema:#fff6e0; --rosa:#ff5fae; --amarillo:#ffe14a; --tinta:#161616;
+  --display:'Unbounded','Arial Black',Impact,sans-serif;
+  --mono:'Space Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--azul);color:var(--crema);font-family:var(--mono);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.col{max-width:640px;margin:0 auto;container-type:inline-size;position:relative}
+.d{font-family:var(--display);font-weight:900;line-height:.95;text-transform:uppercase}
+.mono{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:clamp(12px,3.4cqw,18px)}
+.fx{cursor:pointer}
+.fx.giro{animation:giro .7s ease-in-out!important}
+
+/* HERO */
+.hero{position:relative}
+.hero .tag{text-align:center;margin-top:3cqw;position:relative;z-index:3}
+.kid{width:50cqw;margin-left:-1cqw}
+.toddler{position:absolute;width:34cqw;left:60cqw;top:3cqw;z-index:3;transform:rotate(4deg);transform-origin:50% 100%;filter:drop-shadow(.8cqw 1cqw 0 rgba(8,16,90,.5));animation:bob 3.2s ease-in-out infinite}
+.hero h1{position:relative;z-index:2;margin-top:-4cqw;padding:0 4cqw}
+.hero h1 .nos{display:block;font-size:28cqw;letter-spacing:-.04em}
+.hero h1 .rec{display:block;font-size:12.6cqw;letter-spacing:-.035em;color:var(--rosa);margin-top:1cqw}
+.o{position:relative;display:inline-block}
+.hat{position:absolute;width:.42em;left:.42em;bottom:.74em;transform:rotate(16deg);transform-origin:50% 100%;animation:hat 2.4s ease-in-out infinite}
+.selfie-wrap{position:relative;margin-top:2cqw}
+.selfie{width:100%}
+.sello{position:absolute;right:4cqw;top:3cqw;width:25cqw;transform:rotate(12deg);filter:drop-shadow(.5cqw .7cqw 0 rgba(8,16,90,.5));animation:spin 14s linear infinite}
+
+/* CINTA */
+.cinta{background:var(--amarillo);color:var(--azul);overflow:hidden;white-space:nowrap;padding:.7em 0;font-family:var(--display);font-weight:900;font-size:clamp(14px,2.6vw,22px)}
+.cinta span{display:inline-block;animation:marq 22s linear infinite;padding-right:1em}
+
+/* TICKET */
+.datos{background:var(--rosa);color:var(--azul);position:relative}
+.datos .col{padding:14cqw 5cqw 12cqw;text-align:center}
+.ranura{position:relative;z-index:2;height:7cqw;border-radius:2cqw;background:linear-gradient(#c9ccd6,#8e93a3);box-shadow:0 1cqw 0 rgba(8,16,90,.35)}
+.ranura::after{content:"";position:absolute;left:6%;right:6%;top:42%;height:1.4cqw;border-radius:1cqw;background:#23263a}
+.sale{overflow:hidden;margin:-3.4cqw 5cqw 0;padding-bottom:3cqw}
+.ticket{background:var(--crema);color:var(--tinta);padding:9cqw 5cqw 9cqw;animation:sale 1.4s cubic-bezier(.2,.8,.2,1) both;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 2.4cqw),95% 100%,90% calc(100% - 2.4cqw),85% 100%,80% calc(100% - 2.4cqw),75% 100%,70% calc(100% - 2.4cqw),65% 100%,60% calc(100% - 2.4cqw),55% 100%,50% calc(100% - 2.4cqw),45% 100%,40% calc(100% - 2.4cqw),35% 100%,30% calc(100% - 2.4cqw),25% 100%,20% calc(100% - 2.4cqw),15% 100%,10% calc(100% - 2.4cqw),5% 100%,0 calc(100% - 2.4cqw))}
+.ticket .k{letter-spacing:.3em}
+.ticket .fecha{font-size:11.2cqw;letter-spacing:-.03em;color:var(--azul);margin-top:4cqw}
+.ticket .hora{font-size:6.6cqw;color:var(--rosa);margin-top:2cqw}
+.ticket .lugar{margin-top:4cqw;line-height:1.6}
+.ticket hr{border:0;border-top:.5cqw dashed var(--tinta);margin:5cqw 0}
+.ticket .conf{font-size:clamp(13px,3.7cqw,20px);line-height:1.5;font-weight:700}
+.ticket .conf b{display:block;font-family:var(--display);font-size:1.25em;line-height:1.1;color:var(--azul);text-transform:uppercase;margin-bottom:.5em}
+.ticket .conf mark{background:var(--amarillo);color:inherit;padding:0 .2em}
+.barras{display:flex;justify-content:center;height:12cqw;margin-top:6cqw}
+.barras i{background:var(--tinta);height:100%}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:7cqw}
+.btn{font-family:var(--display);font-weight:900;font-size:clamp(13px,3.4cqw,18px);text-decoration:none;text-transform:uppercase;padding:1em 1.4em;border-radius:999px;background:var(--azul);color:var(--crema);box-shadow:5px 6px 0 var(--azul-noche);transition:transform .12s,box-shadow .12s}
+.btn.alt{background:var(--amarillo);color:var(--azul)}
+.btn.wa{background:var(--crema);color:var(--azul);flex-basis:100%;max-width:26em}
+.btn:hover{transform:translate(2px,2px);box-shadow:3px 4px 0 var(--azul-noche)}
+.btn:focus-visible{outline:4px solid var(--crema);outline-offset:3px}
+.abrazo{position:absolute;width:23cqw;right:2cqw;top:-7cqw;transform:rotate(9deg);z-index:4;animation:bob2 2.8s ease-in-out infinite}
+.espia{position:absolute;width:30cqw;left:-10cqw;bottom:20cqw;transform:rotate(28deg);z-index:4}
+.jinete{position:absolute;width:26cqw;right:-5cqw;bottom:-9cqw;transform:rotate(-8deg);z-index:4;animation:bob2 2.2s ease-in-out infinite}
+
+/* CUENTA REGRESIVA */
+.cuenta .col{padding:14cqw 5cqw 0;text-align:center}
+.cuenta h2{font-size:8.4cqw;letter-spacing:-.03em}
+.reloj{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5cqw;margin-top:6cqw}
+.reloj div{background:var(--crema);color:var(--azul);border-radius:3cqw;padding:4cqw 0 3cqw;box-shadow:1cqw 1.2cqw 0 var(--azul-noche)}
+.reloj b{display:block;font-family:var(--display);font-size:11cqw;line-height:1;font-variant-numeric:tabular-nums}
+.reloj small{display:block;margin-top:1.5cqw;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:clamp(10px,2.8cqw,15px)}
+.banda{position:relative;margin:24cqw -5cqw 0}
+.piramides{width:100%}
+.monos{position:absolute;width:40cqw;right:-3cqw;top:-22cqw;transform:rotate(8deg);z-index:-1}
+.banda{isolation:isolate}
+
+/* CIERRE */
+.cierre{background:var(--amarillo);color:var(--azul)}
+.cierre .col{padding:10cqw 5cqw 0;text-align:center}
+.cierre h2{font-size:10.5cqw;letter-spacing:-.03em}
+.cierre p{margin-top:4cqw;line-height:1.6}
+.tren{overflow:hidden;white-space:nowrap;margin-top:6cqw;font-size:0}
+.tren div{display:inline-flex;align-items:flex-end;animation:marq 16s linear infinite}
+.tren.rev div{animation-direction:reverse;animation-duration:20s}
+.vagon{height:min(30vw,190px);width:auto;max-width:none;margin:0 min(4vw,26px);animation:dance .7s ease-in-out infinite alternate;transform-origin:50% 100%}
+.vagon:nth-child(even){animation-delay:-.35s}
+.dogs{width:min(62vw,400px);margin-right:-3vw;animation:dance .55s ease-in-out infinite alternate;transform-origin:50% 100%}
+.tren .dogs:nth-child(even){animation-delay:-.27s}
+#confeti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.vuela{position:fixed;left:0;top:30%;width:min(34vw,200px);z-index:40;pointer-events:none;transform:translateX(-120%);animation:vuela 13s linear infinite 3s}
+
+@keyframes bob{50%{transform:rotate(-3deg) translateY(-1cqw)}}
+@keyframes bob2{50%{transform:rotate(2deg) translateY(-1.5cqw)}}
+@keyframes hat{50%{transform:rotate(4deg)}}
+@keyframes spin{to{transform:rotate(372deg)}}
+@keyframes marq{to{transform:translateX(-100%)}}
+@keyframes dance{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes giro{50%{transform:rotate(180deg) scale(1.25)}100%{transform:rotate(360deg)}}
+@keyframes sale{from{transform:translateY(-100%)}to{transform:none}}
+@keyframes vuela{0%{transform:translate(-120%,0) rotate(-8deg)}12%{transform:translate(50vw,-8vh) rotate(6deg)}24%,100%{transform:translate(130vw,4vh) rotate(-8deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}.vuela{display:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="col">
+    <img class="kid" src="kid.webp" alt="Foto de chiquita con gorrito de cumpleaños y anteojos">
+    <img class="toddler" src="toddler.webp" alt="Foto de chiquita con gorrito de cumpleaños y vestido de jean">
+    <h1 class="d"><span class="nos">N<span class="o">O<svg class="hat" viewBox="0 0 100 130" aria-hidden="true"><path d="M50 14 L92 112 Q50 126 8 112 Z" fill="#ff5fae"/><g fill="#fff6e0"><circle cx="50" cy="50" r="5"/><circle cx="38" cy="78" r="5"/><circle cx="62" cy="80" r="5"/><circle cx="26" cy="102" r="5"/><circle cx="50" cy="104" r="5"/><circle cx="74" cy="103" r="5"/></g><path d="M8 112 Q50 126 92 112" fill="none" stroke="#ffe14a" stroke-width="9" stroke-linecap="round"/><circle cx="50" cy="12" r="11" fill="#ffe14a"/></svg></span>S</span><span class="rec">recibimos</span></h1>
+    <p class="tag mono">Andy &amp; Agus · 26.12.2026</p>
+    <div class="selfie-wrap">
+      <svg class="sello" viewBox="0 0 200 200" aria-hidden="true"><polygon id="star" fill="#ffe14a"/><text x="100" y="96" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="31" fill="#1b3be0">ALCO</text><text x="100" y="124" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="19" fill="#1b3be0">LIMPIADAS</text></svg>
+      <img class="selfie" src="selfie.webp" alt="Andy y Agus comiendo pizza">
+    </div>
+  </div>
+</header>
+
+<div class="cinta" aria-hidden="true"><span>ALCOLIMPIADAS ✦ NOS RECIBIMOS ✦ ALCOLIMPIADAS ✦ NOS RECIBIMOS ✦ ALCOLIMPIADAS ✦ NOS RECIBIMOS ✦ </span><span>ALCOLIMPIADAS ✦ NOS RECIBIMOS ✦ ALCOLIMPIADAS ✦ NOS RECIBIMOS ✦ ALCOLIMPIADAS ✦ NOS RECIBIMOS ✦ </span></div>
+
+<section class="datos">
+  <div class="col">
+    <img class="abrazo fx" src="abrazo.webp" alt="Dos monitos abrazados, uno con corona y otro con gorrito rosa">
+    <div class="ranura"></div>
+    <div class="sale"><div class="ticket">
+      <p class="mono k">Alcolimpiadas</p>
+      <p class="d fecha">Sáb 26 dic</p>
+      <p class="d hora">20:00 — 03:00</p>
+      <p class="lugar mono">Banco Provincia Moreno<br>Francisco Álvarez</p>
+      <hr>
+      <p class="conf"><b>¿Venís?</b>Si estás <mark>100% confirmado</mark>, dejanos tu nombre, apellido y mail.</p>
+      <div class="barras" aria-hidden="true"><i style='width:1px;margin-right:2px'></i><i style='width:1px;margin-right:3px'></i><i style='width:3px;margin-right:2px'></i><i style='width:1px;margin-right:1px'></i><i style='width:1px;margin-right:3px'></i><i style='width:4px;margin-right:2px'></i><i style='width:1px;margin-right:2px'></i><i style='width:4px;margin-right:2px'></i><i style='width:2px;margin-right:2px'></i><i style='width:1px;margin-right:2px'></i><i style='width:1px;margin-right:1px'></i><i style='width:2px;margin-right:2px'></i><i style='width:1px;margin-right:2px'></i><i style='width:2px;margin-right:2px'></i><i style='width:2px;margin-right:1px'></i><i style='width:4px;margin-right:2px'></i><i style='width:3px;margin-right:2px'></i><i style='width:1px;margin-right:2px'></i><i style='width:3px;margin-right:2px'></i><i style='width:1px;margin-right:2px'></i><i style='width:1px;margin-right:2px'></i><i style='width:4px;margin-right:2px'></i><i style='width:4px;margin-right:2px'></i><i style='width:3px;margin-right:3px'></i><i style='width:4px;margin-right:2px'></i><i style='width:3px;margin-right:3px'></i><i style='width:1px;margin-right:2px'></i><i style='width:2px;margin-right:2px'></i><i style='width:1px;margin-right:1px'></i><i style='width:1px;margin-right:3px'></i><i style='width:2px;margin-right:3px'></i><i style='width:2px;margin-right:2px'></i><i style='width:1px;margin-right:1px'></i><i style='width:3px;margin-right:2px'></i><i style='width:3px;margin-right:2px'></i><i style='width:1px;margin-right:2px'></i><i style='width:3px;margin-right:2px'></i><i style='width:4px;margin-right:2px'></i><i style='width:2px;margin-right:1px'></i><i style='width:1px;margin-right:2px'></i><i style='width:2px;margin-right:2px'></i><i style='width:1px;margin-right:2px'></i><i style='width:1px;margin-right:2px'></i><i style='width:3px;margin-right:1px'></i><i style='width:1px;margin-right:2px'></i><i style='width:1px;margin-right:2px'></i><i style='width:2px;margin-right:1px'></i><i style='width:2px;margin-right:2px'></i><i style='width:2px;margin-right:2px'></i><i style='width:3px;margin-right:1px'></i><i style='width:2px;margin-right:2px'></i><i style='width:3px;margin-right:2px'></i><i style='width:1px;margin-right:2px'></i><i style='width:3px;margin-right:2px'></i><i style='width:2px;margin-right:1px'></i><i style='width:2px;margin-right:1px'></i><i style='width:3px;margin-right:2px'></i><i style='width:2px;margin-right:2px'></i><i style='width:2px;margin-right:1px'></i><i style='width:3px;margin-right:2px'></i><i style='width:3px;margin-right:2px'></i><i style='width:1px;margin-right:1px'></i><i style='width:1px;margin-right:1px'></i><i style='width:1px;margin-right:2px'></i><i style='width:4px;margin-right:1px'></i><i style='width:4px;margin-right:3px'></i><i style='width:4px;margin-right:2px'></i><i style='width:2px;margin-right:1px'></i><i style='width:1px;margin-right:2px'></i><i style='width:3px;margin-right:2px'></i></div>
+    </div></div>
+    <div class="btns">
+      <a class="btn wa" href="https://wa.me/?text=Confirmo%20100%25%20para%20la%20recibida%20de%20Andy%20y%20Agus%20%F0%9F%8E%89%0ANombre%3A%20%0AApellido%3A%20%0AMail%3A%20" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Banco+Provincia+Moreno+Francisco+Alvarez" target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="btn alt" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Recibida+de+Andy+y+Agus&dates=20261226T230000Z/20261227T060000Z&location=Banco+Provincia+Moreno%2C+Francisco+%C3%81lvarez" target="_blank" rel="noopener">Agendar</a>
+    </div>
+    <img class="espia fx" src="monos.webp" alt="">
+    <img class="jinete fx" src="unicornio.webp" alt="Monito con brackets montado en un unicornio de peluche">
+  </div>
+</section>
+
+<section class="cuenta">
+  <div class="col">
+    <h2 class="d" id="cuenta-titulo">Faltan</h2>
+    <div class="reloj" id="reloj">
+      <div><b id="dd">--</b><small>días</small></div>
+      <div><b id="hh">--</b><small>horas</small></div>
+      <div><b id="mm">--</b><small>min</small></div>
+      <div><b id="ss">--</b><small>seg</small></div>
+    </div>
+    <div class="banda">
+      <img class="monos fx" src="monos.webp" alt="Dos monitos con gorrito de cumpleaños haciendo la V">
+      <img class="piramides fx" src="piramides.webp" alt="Dos perros sonriendo a cámara en una selfie">
+    </div>
+  </div>
+</section>
+
+<footer class="cierre">
+  <div class="col">
+    <h2 class="d">Te esperamos</h2>
+    <p class="mono">Andy &amp; Agus</p>
+  </div>
+  <div class="tren rev"><div><img class="vagon fx" src="monos.webp" alt=""><img class="vagon fx" src="unicornio.webp" alt=""><img class="vagon fx" src="abrazo.webp" alt=""><img class="vagon fx" src="monos.webp" alt=""><img class="vagon fx" src="unicornio.webp" alt=""><img class="vagon fx" src="abrazo.webp" alt=""></div><div aria-hidden="true"><img class="vagon fx" src="monos.webp" alt=""><img class="vagon fx" src="unicornio.webp" alt=""><img class="vagon fx" src="abrazo.webp" alt=""><img class="vagon fx" src="monos.webp" alt=""><img class="vagon fx" src="unicornio.webp" alt=""><img class="vagon fx" src="abrazo.webp" alt=""></div></div>
+  <div class="tren"><div><img class="dogs" src="dogs.webp" alt=""><img class="dogs" src="dogs.webp" alt=""><img class="dogs" src="dogs.webp" alt=""></div><div aria-hidden="true"><img class="dogs" src="dogs.webp" alt=""><img class="dogs" src="dogs.webp" alt=""><img class="dogs" src="dogs.webp" alt=""></div></div>
+</footer>
+
+<img class="vuela" src="unicornio.webp" alt="">
+<canvas id="confeti" aria-hidden="true"></canvas>
+<script>
+(function(){
+  var p=[];for(var i=0;i<28;i++){var r=i%2?78:100,a=i*Math.PI/14;p.push((100+r*Math.cos(a)).toFixed(1)+','+(100+r*Math.sin(a)).toFixed(1));}
+  document.getElementById('star').setAttribute('points',p.join(' '));
+  var inicio=Date.parse('2026-12-26T20:00:00-03:00'), fin=Date.parse('2026-12-27T03:00:00-03:00');
+  var t=document.getElementById('cuenta-titulo'), reloj=document.getElementById('reloj');
+  function z(n){return String(n).padStart(2,'0');}
+  function tick(){
+    var now=Date.now(), d=inicio-now;
+    if(d<=0){ reloj.style.display='none'; t.textContent = now<fin ? '¡Es ahora!' : 'Ya pasó. Qué fiesta.'; return; }
+    var s=Math.floor(d/1000);
+    document.getElementById('dd').textContent=Math.floor(s/86400);
+    document.getElementById('hh').textContent=z(Math.floor(s%86400/3600));
+    document.getElementById('mm').textContent=z(Math.floor(s%3600/60));
+    document.getElementById('ss').textContent=z(s%60);
+  }
+  tick(); setInterval(tick,1000);
+  // papel picado: al cargar y en cada toque
+  var cv=document.getElementById('confeti'), cx=cv.getContext('2d'), ps=[], run=false, cols=['#fff6e0','#ff5fae','#ffe14a','#0b1a7a'];
+  var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){cv.width=innerWidth;cv.height=innerHeight;} size(); addEventListener('resize',size);
+  function burst(x,y,n){ if(calm)return; for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,v=4+Math.random()*9;ps.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,r:Math.random()*6,w:6+Math.random()*8,c:cols[i%4],l:90+Math.random()*40});} if(!run){run=true;requestAnimationFrame(step);} }
+  function step(){ cx.clearRect(0,0,cv.width,cv.height); ps=ps.filter(function(p){return p.l>0&&p.y<cv.height+20;});
+    ps.forEach(function(p){p.vy+=.32;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=.2;p.l--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=Math.min(1,p.l/30);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.w/4,p.w,p.w/2);cx.restore();});
+    if(ps.length)requestAnimationFrame(step); else {run=false;cx.clearRect(0,0,cv.width,cv.height);} }
+  addEventListener('pointerdown',function(e){ burst(e.clientX,e.clientY,36); var t=e.target; if(t.classList&&t.classList.contains('fx')){t.classList.remove('giro');void t.offsetWidth;t.classList.add('giro');} });
+  setTimeout(function(){burst(innerWidth/2,innerHeight*.35,90);},500);
+})();
+</script>
+</body>
+</html>
