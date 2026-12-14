@@ -38,7 +38,7 @@ a{color:inherit}
 .hat{position:absolute;width:.42em;left:.42em;bottom:.74em;transform:rotate(16deg);transform-origin:50% 100%;animation:hat 2.4s ease-in-out infinite}
 .selfie-wrap{position:relative;margin-top:2cqw}
 .selfie{width:100%}
-.sello{position:absolute;right:4cqw;top:3cqw;width:25cqw;transform:rotate(12deg);filter:drop-shadow(.5cqw .7cqw 0 rgba(8,16,90,.5));animation:spin 14s linear infinite}
+.sello{cursor:pointer;position:absolute;right:4cqw;top:3cqw;width:25cqw;transform:rotate(12deg);filter:drop-shadow(.5cqw .7cqw 0 rgba(8,16,90,.5));animation:spin 14s linear infinite}
 
 /* CINTA */
 .cinta{background:var(--amarillo);color:var(--azul);overflow:hidden;white-space:nowrap;padding:.7em 0;font-family:var(--display);font-weight:900;font-size:clamp(14px,2.6vw,22px)}
@@ -108,6 +108,17 @@ a{color:inherit}
 .vagon:nth-child(even){animation-delay:-.35s}
 .dogs{width:min(62vw,400px);margin-right:-3vw;animation:dance .55s ease-in-out infinite alternate;transform-origin:50% 100%}
 .tren .dogs:nth-child(even){animation-delay:-.27s}
+.cinta-wrap{position:relative}
+.sube{position:absolute;bottom:60%;z-index:5;width:min(17vw,105px);animation:dance .6s ease-in-out infinite alternate;transform-origin:50% 100%}
+.sube.a{left:4%}.sube.b{right:5%;animation-delay:-.3s;width:min(15vw,95px)}
+.lado{position:absolute;z-index:4;animation:dance .7s ease-in-out infinite alternate;transform-origin:50% 100%}
+.lado.l1{width:12cqw;left:3cqw;top:-5cqw}.lado.l2{width:12cqw;right:3cqw;top:-4cqw;animation-delay:-.35s}
+.asoma{position:fixed;z-index:45;width:min(36vw,210px);pointer-events:none;transition:transform .55s cubic-bezier(.3,1.4,.5,1)}
+.asoma.izq{left:0;transform:translateX(-105%) rotate(70deg)}.asoma.izq.on{transform:translateX(-38%) rotate(70deg)}
+.asoma.der{right:0;transform:translateX(105%) rotate(-70deg)}.asoma.der.on{transform:translateX(38%) rotate(-70deg)}
+.asoma.aba{bottom:0;transform:translateY(105%)}.asoma.aba.on{transform:translateY(22%)}
+.cae{position:fixed;top:0;z-index:46;pointer-events:none;animation:cae linear forwards}
+@keyframes cae{from{transform:translateY(-130%) rotate(0)}to{transform:translateY(115vh) rotate(var(--giro))}}
 #confeti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 .vuela{position:fixed;left:0;top:30%;width:min(34vw,200px);z-index:40;pointer-events:none;transform:translateX(-120%);animation:vuela 13s linear infinite 3s}
 
@@ -120,7 +131,7 @@ a{color:inherit}
 @keyframes giro{50%{transform:rotate(180deg) scale(1.25)}100%{transform:rotate(360deg)}}
 @keyframes sale{from{transform:translateY(-100%)}to{transform:none}}
 @keyframes vuela{0%{transform:translate(-120%,0) rotate(-8deg)}12%{transform:translate(50vw,-8vh) rotate(6deg)}24%,100%{transform:translate(130vw,4vh) rotate(-8deg)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}.vuela{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}.vuela,.asoma,.cae{display:none}}
 </style>
 </head>
 <body>
@@ -132,13 +143,13 @@ a{color:inherit}
     <h1 class="d"><span class="nos">N<span class="o">O<svg class="hat" viewBox="0 0 100 130" aria-hidden="true"><path d="M50 14 L92 112 Q50 126 8 112 Z" fill="#ff5fae"/><g fill="#fff6e0"><circle cx="50" cy="50" r="5"/><circle cx="38" cy="78" r="5"/><circle cx="62" cy="80" r="5"/><circle cx="26" cy="102" r="5"/><circle cx="50" cy="104" r="5"/><circle cx="74" cy="103" r="5"/></g><path d="M8 112 Q50 126 92 112" fill="none" stroke="#fff6e0" stroke-width="9" stroke-linecap="round"/><circle cx="50" cy="12" r="11" fill="#fff6e0"/></svg></span>S</span><span class="rec">recibimos</span></h1>
     <p class="tag mono">Andy &amp; Agus · 26.12.2026</p>
     <div class="selfie-wrap">
-      <svg class="sello" viewBox="0 0 200 200" aria-hidden="true"><polygon id="star" fill="#fff6e0"/><text x="100" y="96" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="31" fill="#1b3be0">ALCO</text><text x="100" y="124" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="19" fill="#1b3be0">LIMPIADAS</text></svg>
+      <svg class="sello fx" viewBox="0 0 200 200" aria-hidden="true"><polygon id="star" fill="#fff6e0"/><text x="100" y="96" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="31" fill="#1b3be0">ALCO</text><text x="100" y="124" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="900" font-size="19" fill="#1b3be0">LIMPIADAS</text></svg>
       <img class="selfie" src="selfie.webp" alt="Andy y Agus comiendo pizza">
     </div>
   </div>
 </header>
 
-<div class="cinta" aria-hidden="true"><span>ALCOLIMPIADAS ✦ NOS RECIBIMOS ✦ ALCOLIMPIADAS ✦ NOS RECIBIMOS ✦ ALCOLIMPIADAS ✦ NOS RECIBIMOS ✦ </span><span>ALCOLIMPIADAS ✦ NOS RECIBIMOS ✦ ALCOLIMPIADAS ✦ NOS RECIBIMOS ✦ ALCOLIMPIADAS ✦ NOS RECIBIMOS ✦ </span></div>
+<div class="cinta-wrap"><img class="sube a fx" src="westie.webp" alt="Perrito con gorrito llevando una torta"><img class="sube b fx" src="lab.webp" alt="Perro con gorrito bailando"><div class="cinta" aria-hidden="true"><span>ALCOLIMPIADAS ✦ NOS RECIBIMOS ✦ ALCOLIMPIADAS ✦ NOS RECIBIMOS ✦ ALCOLIMPIADAS ✦ NOS RECIBIMOS ✦ </span><span>ALCOLIMPIADAS ✦ NOS RECIBIMOS ✦ ALCOLIMPIADAS ✦ NOS RECIBIMOS ✦ ALCOLIMPIADAS ✦ NOS RECIBIMOS ✦ </span></div></div>
 
 <section class="datos">
   <div class="col">
@@ -179,7 +190,7 @@ a{color:inherit}
 
 <section class="cuenta">
   <div class="col">
-    <h2 class="d" id="cuenta-titulo">Faltan</h2>
+    <img class="lado l1 fx" src="lab.webp" alt=""><img class="lado l2 fx" src="westie.webp" alt=""><h2 class="d" id="cuenta-titulo">Faltan</h2>
     <div class="reloj" id="reloj">
       <div><b id="dd">--</b><small>días</small></div>
       <div><b id="hh">--</b><small>horas</small></div>
@@ -198,7 +209,7 @@ a{color:inherit}
     <h2 class="d">Te esperamos</h2>
     <p class="mono">Andy &amp; Agus</p>
   </div>
-  <div class="tren rev"><div><img class="vagon fx" src="monos.webp" alt=""><img class="vagon fx" src="unicornio.webp" alt=""><img class="vagon fx" src="abrazo.webp" alt=""><img class="vagon fx" src="monos.webp" alt=""><img class="vagon fx" src="unicornio.webp" alt=""><img class="vagon fx" src="abrazo.webp" alt=""></div><div aria-hidden="true"><img class="vagon fx" src="monos.webp" alt=""><img class="vagon fx" src="unicornio.webp" alt=""><img class="vagon fx" src="abrazo.webp" alt=""><img class="vagon fx" src="monos.webp" alt=""><img class="vagon fx" src="unicornio.webp" alt=""><img class="vagon fx" src="abrazo.webp" alt=""></div></div>
+  <div class="tren rev"><div><img class="vagon fx" src="monos.webp" alt=""><img class="vagon fx" src="lab.webp" alt=""><img class="vagon fx" src="unicornio.webp" alt=""><img class="vagon fx" src="abrazo.webp" alt=""><img class="vagon fx" src="westie.webp" alt=""><img class="vagon fx" src="monos.webp" alt=""><img class="vagon fx" src="unicornio.webp" alt=""><img class="vagon fx" src="abrazo.webp" alt=""></div><div aria-hidden="true"><img class="vagon fx" src="monos.webp" alt=""><img class="vagon fx" src="lab.webp" alt=""><img class="vagon fx" src="unicornio.webp" alt=""><img class="vagon fx" src="abrazo.webp" alt=""><img class="vagon fx" src="westie.webp" alt=""><img class="vagon fx" src="monos.webp" alt=""><img class="vagon fx" src="unicornio.webp" alt=""><img class="vagon fx" src="abrazo.webp" alt=""></div></div>
   <div class="tren"><div><img class="dogs" src="dogs.webp" alt=""><img class="dogs" src="dogs.webp" alt=""><img class="dogs" src="dogs.webp" alt=""></div><div aria-hidden="true"><img class="dogs" src="dogs.webp" alt=""><img class="dogs" src="dogs.webp" alt=""><img class="dogs" src="dogs.webp" alt=""></div></div>
 </footer>
 
@@ -231,6 +242,20 @@ a{color:inherit}
     if(ps.length)requestAnimationFrame(step); else {run=false;cx.clearRect(0,0,cv.width,cv.height);} }
   addEventListener('pointerdown',function(e){ burst(e.clientX,e.clientY,36); var t=e.target; if(t.classList&&t.classList.contains('fx')){t.classList.remove('giro');void t.offsetWidth;t.classList.add('giro');} });
   setTimeout(function(){burst(innerWidth/2,innerHeight*.35,90);},500);
+
+  // bichos: se asoman por los bordes cada tanto y llueven al tocar a uno o al confirmar
+  var bichos=['monos','abrazo','unicornio','lab','westie','piramides'];
+  function azar(a){return a[Math.floor(Math.random()*a.length)];}
+  function lluvia(n){ if(calm)return; for(var i=0;i<n;i++){ var im=document.createElement('img'); im.className='cae'; im.alt=''; im.src=azar(bichos.slice(0,5))+'.webp';
+      var w=50+Math.random()*70; im.style.width=w+'px'; im.style.left=(Math.random()*(innerWidth-w))+'px'; im.style.setProperty('--giro',(Math.random()*720-360)+'deg');
+      im.style.animationDuration=(1.8+Math.random()*2)+'s'; im.style.animationDelay=(Math.random()*.8)+'s';
+      im.addEventListener('animationend',function(){this.remove();}); document.body.appendChild(im);} }
+  if(!calm){ var as=document.createElement('img'); as.className='asoma'; as.alt=''; document.body.appendChild(as);
+    (function asomar(){ var lado=azar(['izq','der','aba']); as.className='asoma '+lado; as.src=azar(lado==='aba'?['piramides','monos','abrazo']:['monos','unicornio','lab','westie'])+'.webp';
+      if(lado!=='aba') as.style.top=(15+Math.random()*55)+'%'; else {as.style.top='auto'; as.style.left=(5+Math.random()*50)+'%';}
+      if(lado!=='aba') as.style.left=''; 
+      setTimeout(function(){as.classList.add('on');},80); setTimeout(function(){as.classList.remove('on');},2300); setTimeout(asomar,4200+Math.random()*3500); })(); }
+  addEventListener('pointerdown',function(e){ var t=e.target.closest?e.target.closest('.fx'):null; if(t) lluvia(t.classList.contains('sello')?22:7); });
   // confirmación: los datos van a un Google Form que los anota en una planilla
   var FORM='https://docs.google.com/forms/d/e/1FAIpQLScd-4DuNVIKBQ6IGMCUm3F0J7-j3X2-gsPNJEBqGsbwnISobA/';
   var f=document.getElementById('rsvp'), msg=document.getElementById('rsvp-msg'), ok=document.getElementById('rsvp-ok'), bt=document.getElementById('rsvp-btn');
@@ -248,7 +273,7 @@ a{color:inherit}
     var body=new URLSearchParams(); body.append('entry.663385631',n); body.append('entry.548590423',a); body.append('entry.830623117',d);
     fetch(FORM+'formResponse',{method:'POST',mode:'no-cors',body:body}).then(function(){
       try{ localStorage.setItem('rsvp-nombre',n); }catch(e){}
-      listo(n); var r=ok.getBoundingClientRect(); burst(r.left+r.width/2,r.top,120);
+      listo(n); var r=ok.getBoundingClientRect(); burst(r.left+r.width/2,r.top,120); lluvia(26);
     }).catch(function(){
       msg.textContent='No se pudo enviar. Probá de nuevo o '; var l=document.createElement('a'); l.href=FORM+'viewform'; l.target='_blank'; l.rel='noopener'; l.textContent='abrí el formulario acá'; msg.appendChild(l);
     }).then(function(){ bt.disabled=false; bt.textContent='Confirmar que voy'; });
