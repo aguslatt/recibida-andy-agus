@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recibida de Andy y Agus</title>
-<meta name="claude:search" content="Invitación web a la fiesta de recibida de Andy y Agus, las Alcolimpiadas, el sábado 26 de diciembre de 20 a 3 en Banco Provincia Moreno, Francisco Álvarez. Tiene un ticket con los datos, cuenta regresiva, papel picado al tocar, botones para ver el mapa, agendar y confirmar con nombre, apellido y DNI, y muchos monitos y perritos con gorrito sobre fondo azul eléctrico con tipografía gigante. Landing de fiesta, invitación digital.">
+<meta name="claude:search" content="Invitación web a la fiesta de recibida de Andy y Agus, las Alcolimpiadas, el sábado 26 de diciembre de 20 a 3 en Banco Provincia Moreno, Francisco Álvarez. Tiene un ticket con los datos, cuenta regresiva, papel picado al tocar, un formulario para confirmar con nombre, apellido y DNI, botones para ver el mapa y agendar, y muchos monitos y perritos con gorrito sobre fondo azul eléctrico con tipografía gigante. Landing de fiesta, invitación digital.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -60,6 +60,18 @@ a{color:inherit}
 .ticket .conf{font-size:clamp(13px,3.7cqw,20px);line-height:1.5;font-weight:700}
 .ticket .conf b{display:block;font-family:var(--display);font-size:1.25em;line-height:1.1;color:var(--azul);text-transform:uppercase;margin-bottom:.5em}
 .ticket .conf mark{background:var(--amarillo);color:inherit;padding:0 .2em}
+ .rsvp{display:grid;gap:.45em;text-align:left;margin-top:5cqw;font-size:clamp(14px,3.8cqw,19px)}
+.rsvp label{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78em;margin-top:.5em}
+.rsvp input{font:inherit;font-weight:700;color:var(--tinta);background:#fff;border:.18em solid var(--tinta);border-radius:.5em;padding:.6em .7em;width:100%;min-width:0}
+.rsvp input:focus-visible{outline:.25em solid var(--rosa);outline-offset:.1em}
+.rsvp input.mal{border-color:#d1123f;background:#ffe9ef}
+.rsvp .btn{border:0;cursor:pointer;margin-top:.9em;justify-self:center}
+.rsvp .btn[disabled]{opacity:.6;cursor:wait}
+.rsvp-msg{min-height:1.4em;font-weight:700;color:#d1123f;font-size:.85em;margin-top:.3em}
+.rsvp-msg a{color:var(--azul)}
+.rsvp-ok{margin-top:5cqw;font-weight:700;line-height:1.5;font-size:clamp(14px,3.8cqw,19px)}
+.rsvp-ok .d{font-size:9cqw;color:var(--azul);margin-bottom:.3em}
+.rsvp-otro{font:inherit;font-weight:700;color:var(--azul);background:none;border:0;text-decoration:underline;cursor:pointer;margin-top:1em;padding:.4em}
 .barras{display:flex;justify-content:center;height:12cqw;margin-top:6cqw}
 .barras i{background:var(--tinta);height:100%}
 .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:7cqw}
@@ -139,10 +151,24 @@ a{color:inherit}
       <p class="lugar mono">Banco Provincia Moreno<br>Francisco Álvarez</p>
       <hr>
       <p class="conf"><b>¿Venís?</b>Si estás <mark>100% confirmado</mark>, dejanos tu nombre, apellido y DNI.</p>
+      <form class="rsvp" id="rsvp" novalidate>
+        <label for="rsvp-nombre">Nombre</label>
+        <input id="rsvp-nombre" name="nombre" type="text" autocomplete="given-name" maxlength="60" required>
+        <label for="rsvp-apellido">Apellido</label>
+        <input id="rsvp-apellido" name="apellido" type="text" autocomplete="family-name" maxlength="60" required>
+        <label for="rsvp-dni">DNI</label>
+        <input id="rsvp-dni" name="dni" type="text" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Solo números" required>
+        <p class="rsvp-msg" id="rsvp-msg" role="status" aria-live="polite"></p>
+        <button class="btn" id="rsvp-btn" type="submit">Confirmar que voy</button>
+      </form>
+      <div class="rsvp-ok" id="rsvp-ok" hidden>
+        <p class="d">¡Anotado!</p>
+        <p id="rsvp-ok-txt">Ya estás en la lista. Nos vemos el 26.</p>
+        <button class="rsvp-otro" id="rsvp-otro" type="button">Anotar a otra persona</button>
+      </div>
       <div class="barras" aria-hidden="true"><i style='width:1px;margin-right:2px'></i><i style='width:1px;margin-right:3px'></i><i style='width:3px;margin-right:2px'></i><i style='width:1px;margin-right:1px'></i><i style='width:1px;margin-right:3px'></i><i style='width:4px;margin-right:2px'></i><i style='width:1px;margin-right:2px'></i><i style='width:4px;margin-right:2px'></i><i style='width:2px;margin-right:2px'></i><i style='width:1px;margin-right:2px'></i><i style='width:1px;margin-right:1px'></i><i style='width:2px;margin-right:2px'></i><i style='width:1px;margin-right:2px'></i><i style='width:2px;margin-right:2px'></i><i style='width:2px;margin-right:1px'></i><i style='width:4px;margin-right:2px'></i><i style='width:3px;margin-right:2px'></i><i style='width:1px;margin-right:2px'></i><i style='width:3px;margin-right:2px'></i><i style='width:1px;margin-right:2px'></i><i style='width:1px;margin-right:2px'></i><i style='width:4px;margin-right:2px'></i><i style='width:4px;margin-right:2px'></i><i style='width:3px;margin-right:3px'></i><i style='width:4px;margin-right:2px'></i><i style='width:3px;margin-right:3px'></i><i style='width:1px;margin-right:2px'></i><i style='width:2px;margin-right:2px'></i><i style='width:1px;margin-right:1px'></i><i style='width:1px;margin-right:3px'></i><i style='width:2px;margin-right:3px'></i><i style='width:2px;margin-right:2px'></i><i style='width:1px;margin-right:1px'></i><i style='width:3px;margin-right:2px'></i><i style='width:3px;margin-right:2px'></i><i style='width:1px;margin-right:2px'></i><i style='width:3px;margin-right:2px'></i><i style='width:4px;margin-right:2px'></i><i style='width:2px;margin-right:1px'></i><i style='width:1px;margin-right:2px'></i><i style='width:2px;margin-right:2px'></i><i style='width:1px;margin-right:2px'></i><i style='width:1px;margin-right:2px'></i><i style='width:3px;margin-right:1px'></i><i style='width:1px;margin-right:2px'></i><i style='width:1px;margin-right:2px'></i><i style='width:2px;margin-right:1px'></i><i style='width:2px;margin-right:2px'></i><i style='width:2px;margin-right:2px'></i><i style='width:3px;margin-right:1px'></i><i style='width:2px;margin-right:2px'></i><i style='width:3px;margin-right:2px'></i><i style='width:1px;margin-right:2px'></i><i style='width:3px;margin-right:2px'></i><i style='width:2px;margin-right:1px'></i><i style='width:2px;margin-right:1px'></i><i style='width:3px;margin-right:2px'></i><i style='width:2px;margin-right:2px'></i><i style='width:2px;margin-right:1px'></i><i style='width:3px;margin-right:2px'></i><i style='width:3px;margin-right:2px'></i><i style='width:1px;margin-right:1px'></i><i style='width:1px;margin-right:1px'></i><i style='width:1px;margin-right:2px'></i><i style='width:4px;margin-right:1px'></i><i style='width:4px;margin-right:3px'></i><i style='width:4px;margin-right:2px'></i><i style='width:2px;margin-right:1px'></i><i style='width:1px;margin-right:2px'></i><i style='width:3px;margin-right:2px'></i></div>
     </div></div>
     <div class="btns">
-      <a class="btn wa" href="https://wa.me/?text=Confirmo%20100%25%20para%20la%20recibida%20de%20Andy%20y%20Agus%20%F0%9F%8E%89%0ANombre%3A%20%0AApellido%3A%20%0ADNI%3A%20" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
       <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Banco+Provincia+Moreno+Francisco+Alvarez" target="_blank" rel="noopener">Cómo llegar</a>
       <a class="btn alt" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Recibida+de+Andy+y+Agus&dates=20261226T230000Z/20261227T060000Z&location=Banco+Provincia+Moreno%2C+Francisco+%C3%81lvarez" target="_blank" rel="noopener">Agendar</a>
     </div>
@@ -205,6 +231,29 @@ a{color:inherit}
     if(ps.length)requestAnimationFrame(step); else {run=false;cx.clearRect(0,0,cv.width,cv.height);} }
   addEventListener('pointerdown',function(e){ burst(e.clientX,e.clientY,36); var t=e.target; if(t.classList&&t.classList.contains('fx')){t.classList.remove('giro');void t.offsetWidth;t.classList.add('giro');} });
   setTimeout(function(){burst(innerWidth/2,innerHeight*.35,90);},500);
+  // confirmación: los datos van a un Google Form que los anota en una planilla
+  var FORM='https://docs.google.com/forms/d/e/1FAIpQLScd-4DuNVIKBQ6IGMCUm3F0J7-j3X2-gsPNJEBqGsbwnISobA/';
+  var f=document.getElementById('rsvp'), msg=document.getElementById('rsvp-msg'), ok=document.getElementById('rsvp-ok'), bt=document.getElementById('rsvp-btn');
+  function listo(nombre){ f.hidden=true; ok.hidden=false; document.getElementById('rsvp-ok-txt').textContent=(nombre?nombre+', ya':'Ya')+' estás en la lista. Nos vemos el 26.'; }
+  try{ var prev=localStorage.getItem('rsvp-nombre'); if(prev) listo(prev); }catch(e){}
+  document.getElementById('rsvp-otro').addEventListener('click',function(){ ok.hidden=true; f.hidden=false; f.reset(); msg.textContent=''; document.getElementById('rsvp-nombre').focus(); });
+  f.addEventListener('input',function(e){ e.target.classList.remove('mal'); msg.textContent=''; });
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); msg.textContent='';
+    var n=f.nombre.value.trim(), a=f.apellido.value.trim(), d=f.dni.value.replace(/[^0-9]/g,'');
+    f.nombre.classList.toggle('mal',!n); f.apellido.classList.toggle('mal',!a); f.dni.classList.toggle('mal',d.length<7||d.length>9);
+    if(!n||!a){ msg.textContent='Completá nombre y apellido.'; return; }
+    if(d.length<7||d.length>9){ msg.textContent='Revisá el DNI: van solo los números.'; return; }
+    bt.disabled=true; bt.textContent='Enviando…';
+    var body=new URLSearchParams(); body.append('entry.663385631',n); body.append('entry.548590423',a); body.append('entry.830623117',d);
+    fetch(FORM+'formResponse',{method:'POST',mode:'no-cors',body:body}).then(function(){
+      try{ localStorage.setItem('rsvp-nombre',n); }catch(e){}
+      listo(n); var r=ok.getBoundingClientRect(); burst(r.left+r.width/2,r.top,120);
+    }).catch(function(){
+      msg.textContent='No se pudo enviar. Probá de nuevo o '; var l=document.createElement('a'); l.href=FORM+'viewform'; l.target='_blank'; l.rel='noopener'; l.textContent='abrí el formulario acá'; msg.appendChild(l);
+    }).then(function(){ bt.disabled=false; bt.textContent='Confirmar que voy'; });
+  });
+
 })();
 </script>
 </body>
